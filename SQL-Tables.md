@@ -9,7 +9,7 @@ For adding a new table, you should do:
 2. Create migration file on up and down. Run this command:
 
 ``` bash
-migrate create -ext sql -dir cmd/mingrate/migrations -seq {create_[table name]_table}
+migrate create -ext sql -dir cmd/mingrate/migrations -seq create_[table name]_table
 ```
 
 3. Add `schema` to `/cmd/migrate/migrations/{file name}.sql`
