@@ -1,4 +1,4 @@
-# Swgger
+# Swagger
 
 ```bash
 swag init --generalInfo ./cmd/api/main.go --parseDependency
