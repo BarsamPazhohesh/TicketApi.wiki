@@ -49,3 +49,95 @@ flowchart TD
     n18@{ shape: rounded}
     n19@{ shape: f-circ}
 ```
+
+# SQL Chart
+
+``` mermaid
+---
+config:
+  theme: mc
+  layout: dagre
+---
+erDiagram
+	direction LR
+	users_roles_relation {
+		int user_id PK,FK "user-role"  
+		int role_id PK,FK "user-role"  
+		int status  "Active or not"  
+		int deleted  "For soft delete"  
+	}
+	api_handlers_roles_relation {
+		int api_handler_id PK,FK "handler-role"  
+		int role_id PK,FK "handler-role"  
+		int status  "Active or not"  
+		int deleted  "For soft delete"  
+	}
+	api_handlers {
+		int id PK "api_handlers id"  
+		text handler  ""  
+		text method  ""  
+		text description  ""  
+		int status  "Active or not"  
+		int deleted  "For soft delete"  
+	}
+	ticket_types_roles_relation {
+		int ticket_type_id PK,FK "type-role"  
+		int role_id PK,FK "type-role"  
+		int status  "Active or not"  
+		int deleted  "For soft delete"  
+	}
+	users {
+		int id PK "users id"  
+		text username UK ""  
+		text password  ""  
+		int department_id FK ""  
+		text created_at UK ""  
+		text updated_at UK ""  
+		int status  "Active or not"  
+		int deleted  "For soft delete"  
+	}
+	ticket_types {
+		int id PK "ticket_types id"  
+		text title UK ""  
+		text description  ""  
+		int status  "Active or not"  
+		int deleted  "For soft delete"  
+	}
+	ticket_priorities {
+		int user_id PK,FK "priority-user"  
+		int ticket_type_id PK,FK "priority-type"  
+		int priority  ""  
+		int status  "Active or not"  
+		int deleted  "For soft delete"  
+	}
+	departments {
+		int id PK "departments id"  
+		text title UK ""  
+		text description  ""  
+		int status  "Active or not"  
+		int deleted  "For soft delete"  
+	}
+	ticket_statuses {
+		int id PK "ticket_statuses id"  
+		text title UK ""  
+		text description  ""  
+		int status  "Active or not"  
+		int deleted  "For soft delete"  
+	}
+	roles {
+		int id PK "roles id"  
+		text title UK ""  
+		int status  "Active or not"  
+		int deleted  "For soft delete"  
+	}
+
+	users}|--||departments:"belongs to"
+	users||--o{ticket_priorities:"sets priority for"
+	ticket_types||--o{ticket_priorities:"has priority"
+	users||--o{users_roles_relation:"has roles"
+	roles||--o{users_roles_relation:"has users"
+	api_handlers||--o{api_handlers_roles_relation:"has roles"
+	roles||--o{api_handlers_roles_relation:"can be handled by"
+	ticket_types||--o{ticket_types_roles_relation:"has roles"
+	roles||--o{ticket_types_roles_relation:"can be managed by"
+```
