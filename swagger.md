@@ -1,7 +1,8 @@
-# Swagger
+## Generate Swagger
+With this command you you would be able to generate the swagger document:
 
 ```bash
 swag init --generalInfo ./cmd/api/main.go --parseDependency
 ```
 
-> run swagger to generate docs
+> Run swagger generator.
