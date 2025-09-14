@@ -1,6 +1,7 @@
 # Add new SQL table
 
-## For adding a new table, you should do:
+## Adding `new table` steps
+For adding a new table, you should do:
 
 1. Add `schema` of the table in `/db/{table name}/schema.sql`
 > This is for SQLc
@@ -13,7 +14,8 @@ migrate create -ext sql -dir cmd/mingrate/migrations -seq {create_[table name]_t
 
 3. Add `schema` to `/cmd/migrate/migrations/{file name}.sql`
 
-## You can bring up and down your migrations with following commands:
+## Migration `up`, `down`, `downall`
+You can bring up and down your migrations with following commands:
 
 ``` bash
 go run ./cmd/migrate/main.go up
