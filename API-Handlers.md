@@ -1,4 +1,4 @@
-# Add new handler
+# Add new handler steps
 
 ### 1. create handler file in `internal/handler/{File Name}.go`
 > Add `struct` 
