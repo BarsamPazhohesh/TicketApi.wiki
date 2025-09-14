@@ -3,6 +3,7 @@
 config:
   theme: redux
   layout: dagre
+  title: System Flow Chart
 ---
 flowchart TD
     A(["Start"]) -. No Auth .-> D["PhoneNumber: String"]
