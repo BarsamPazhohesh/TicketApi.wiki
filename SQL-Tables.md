@@ -41,7 +41,25 @@ For adding a new query, you should do:
 > This is for SQLc so it should have its syntax.
 
 ## Generate `Golang` code from query
-Run the SQLc command in the root directory:
+
+1. Create `schema.sql` & `queries.sql` file to let the `SQLc` generate the code.
+    - `db/{Table name}/schema.sql` : to let the sqlc know the types and struct of our project for making it type safety.
+    - `db/{Table name}/queries.sql` : to let the sqlc generate these queries. Your code should have specific syntax to let the sqlc get the points out of your queries. 
+
+
+2. Update the `sqlc.yaml` file for your new queries:
+``` bash
+- schema: "db/{Table name}/schema.sql"
+    queries: "db/{Table name}/queries.sql"
+    engine: "sqlite"
+    gen:
+      go:
+        package: "{Table name}"
+        out: "internal/db/{Table name"
+```
+> Add this to under `sql:` like.
+
+3. Run the SQLc command in the root directory:
 
 ``` bash
 sqlc generate
