@@ -40,7 +40,7 @@ For adding a new query, you should do:
 1. Add the `query` that you want in `/db/{its table name}/`queries.sql`
 > This is for SQLc so it should have its syntax.
 
-## Generate `Golang` code
+## Generate `Golang` code from query
 Run the SQLc command in the root directory:
 
 ``` bash
