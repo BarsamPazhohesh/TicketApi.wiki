@@ -42,12 +42,7 @@ For adding a new query, you should do:
 
 ## Generate `Golang` code from query
 
-1. Create `schema.sql` & `queries.sql` file to let the `SQLc` generate the code.
-    - `db/{Table name}/schema.sql` : to let the sqlc know the types and struct of our project for making it type safety.
-    - `db/{Table name}/queries.sql` : to let the sqlc generate these queries. Your code should have specific syntax to let the sqlc get the points out of your queries. 
-
-
-2. Update the `sqlc.yaml` file for your new queries:
+1. Update the `sqlc.yaml` file for your new queries:
 ``` bash
 - schema: "db/{Table name}/schema.sql"
     queries: "db/{Table name}/queries.sql"
@@ -59,8 +54,21 @@ For adding a new query, you should do:
 ```
 > Add this to under `sql:` like.
 
-3. Run the SQLc command in the root directory:
+2. Run the SQLc command in the root directory:
 
 ``` bash
 sqlc generate
 ```
+
+## Add the table `repository`
+1. Add your table repository file to `internal/repository/{Table name}_repository.go`
+> Add your table `struct`: `{Table name} struct`
+
+> Add `New Function` of your repository: `New{Table name}Repository` function
+
+> Add your needed functions for your repository like selecting, adding, & etc.
+
+2. Add the new repository to the `app_repositories.go` file.
+> Add your `{Table name}Repository` to the `AppRepositories` struct 
+
+> Add your `New{Table name}Repository` function to the `NewRepositories` function
